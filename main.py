@@ -109,5 +109,22 @@ def play_game() -> None:
         current = O if current == X else X
 
 
+def main() -> None:
+    """Запускает игру и спрашивает, играть ли ещё раз."""
+    while True:
+        play_game()
+
+        while True:
+            again = input("Сыграть ещё раз? (да/нет): ").strip().lower()
+            if again in ("да", "нет"):
+                break
+            print("Пожалуйста, введите 'да' или 'нет'.")
+
+        if again == "нет":
+            print("Спасибо за игру! До встречи!")
+            break
+
+
 if __name__ == "__main__":
-    play_game()
+    main()
+
